@@ -65,8 +65,14 @@ nav .links{font-weight:500}nav .links a{text-decoration:none}
 .span i{display:block;height:100%;border-radius:9px;background:var(--red);margin-left:calc(var(--a)*1%);width:calc(var(--w)*1%)}
 .yrs{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:16px}
 
-.wins{columns:2;column-gap:clamp(28px,5vw,72px)}
-.wins li{break-inside:avoid;padding:14px 0;border-top:1px solid var(--line)}
+.prize{background:light-dark(#ff8168,#e9674d);color:#10231f}
+.podium{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,40px);align-items:center;margin-bottom:clamp(28px,4vw,52px)}
+.podium svg{width:100%;max-width:330px;display:block}
+.podium h2{margin-bottom:22px}
+.best li{padding:14px 0;border-top:2px solid #10231f}
+.best b{display:block;font:700 clamp(25px,3vw,36px)/1.15 var(--head)}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.wins li{padding:14px 0;border-top:1px solid #10231f66}
 .wins b{display:block;font:700 20px/1.25 var(--head)}
 dl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);margin:0}
 dt,dd{margin:0;padding:16px 0;border-top:1px solid var(--line)}
@@ -75,7 +81,7 @@ dt{font:700 20px/1.3 var(--head);padding-right:24px}
 .end h2{margin-bottom:18px}
 .end .mail{display:inline-block;font:700 clamp(23px,4vw,46px)/1.2 var(--head);margin:22px 0 14px;overflow-wrap:anywhere}
 .end a:hover{color:#ff8f7d}
-@media(max-width:760px){.top,.prod,.proj li,.job,dl{grid-template-columns:minmax(0,1fr)}.wins{columns:1}
+@media(max-width:760px){.top,.prod,.proj li,.job,dl,.podium,.wins{grid-template-columns:minmax(0,1fr)}.podium svg{max-width:230px;margin-inline:auto}
 nav .links{gap:0 13px;font-size:15px}dt{padding-bottom:0}dd{border:0;padding-top:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -149,17 +155,36 @@ nav .links{gap:0 13px;font-size:15px}dt{padding-bottom:0}dd{border:0;padding-top
 <p class="soft">B.Sc. Computer Science, Birla College of Arts, Science and Commerce, 2015 to 2018.</p>
 </section>
 
-<section class="band mint" id="awards">
-<h2>Hackathon awards</h2>
+<section class="band prize" id="awards">
+<div class="podium">
+<svg viewBox="0 0 400 440" role="img" aria-label="Trophy engraved with the number 15, for 15 hackathon awards and bounties">
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#fff0b8"/><stop offset=".45" stop-color="#ffd152"/><stop offset="1" stop-color="#e09a16"/></linearGradient></defs>
+<ellipse cx="212" cy="418" rx="138" ry="14" fill="#10231f" opacity=".25"/>
+<path d="M104 82H46c-6 84 30 134 92 142M296 82h58c6 84-30 134-92 142" fill="none" stroke="#10231f" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 82H46c-6 84 30 134 92 142M296 82h58c6 84-30 134-92 142" fill="none" stroke="#ffd152" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 262h48l10 84h-68z" fill="#e09a16"/>
+<path d="M92 40h216c4 130-26 236-108 236S88 170 92 40z" fill="url(#g)"/>
+<path d="M250 40h58c4 130-26 236-108 236 44-30 56-130 50-236z" fill="#c47d08" opacity=".35"/>
+<path d="M114 66c2 72 14 124 40 160" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+<rect x="80" y="24" width="240" height="30" rx="15" fill="#ffe08a"/>
+<rect x="146" y="336" width="108" height="24" rx="8" fill="#ffd152"/>
+<path d="M112 360h176l14 56H98z" fill="#10231f"/>
+<text x="200" y="182" text-anchor="middle" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="112" fill="#10231f">15</text>
+<text x="200" y="397" text-anchor="middle" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="24" fill="#ffe08a">prizes won</text>
+</svg>
+<div><h2>Hackathon awards and bounties</h2>
+<ul class="best">
+<li><b>1st place, India Prize</b>Celo Make Crypto Mobile, plus 2nd place in NFT/Gaming</li>
+<li><b>Best DeFi on Polygon</b>ETHGlobal HackFS, plus Aave Grants DAO</li>
+<li><b>Most Innovative</b>Gitcoin and Uniswap, plus the Op Games bounty</li>
+</ul></div>
+</div>
 <ul class="wins">
-<li><b>Celo Make Crypto Mobile</b>India Prize, 1st place, and 2nd place in NFT/Gaming</li>
-<li><b>ETHGlobal HackFS</b>Best DeFi on Polygon, and Aave Grants DAO</li>
-<li><b>Gitcoin and Uniswap</b>Most Innovative, and the Op Games bounty</li>
 <li><b>Celo Camp</b>Creators Economy and Ubeswap Community awards</li>
-<li><b>ETHGlobal Marketmake</b>Aavegotchi bounty</li>
-<li><b>Chainlink Spring 2022</b>Filecoin bounty winner</li>
 <li><b>Chainlink Fall 2021</b>Chainlink on the Rise, and the Polygon bounty</li>
 <li><b>Chainlink Winter 2020 and Spring 2021</b>Runner-up in both</li>
+<li><b>Chainlink Spring 2022</b>Filecoin bounty winner</li>
+<li><b>ETHGlobal Marketmake</b>Aavegotchi bounty</li>
 <li><b>0xHack 2021</b>Chainlink bounty</li>
 </ul>
 </section>
