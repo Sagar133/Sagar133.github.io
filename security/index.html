@@ -111,14 +111,21 @@ nav a[aria-current]{font-weight:700;text-decoration:underline}
 <li><div><h3>MahaDAO</h3><p class="soft">Lead Founding Engineer, 2020 to 2022</p></div><div><p>I took the ARTH stablecoin from design to launch, including peg, collateral, mint and redeem, and built the governance contracts. CertiK has audited MahaDAO.</p><div class="links"><a href="https://skynet.certik.com/projects/mahadao">CertiK page</a></div></div></li>
 </ul>
 </section>
-<section class="band mint" id="findings">
+<section class="band mint" id="fixes">
+<h2>Fixes in other projects</h2>
+<ul class="proj">
+<li><div><h3>Tether</h3><p class="soft">Merged in the Wallet Development Kit</p></div><div><h4>Gasless EVM wallet (EIP-7702)</h4><p>A user operation could be signed as typed data, skipping the paymaster and fee checks.</p><div class="links"><a href="https://github.com/tetherto/wdk-wallet-evm-7702-gasless/pull/107">Merged PR #107</a></div><h4>TRON wallet</h4><p>A contract call could cost more than the user’s fee cap.</p><div class="links"><a href="https://github.com/tetherto/wdk-wallet-tron/pull/101">Merged PR #101</a></div><p>Tether’s maintainer reported both issues. I contributed the fixes and tests, with AI assistance.</p></div></li>
+<li><div><h3>In review</h3><p class="soft">Not merged yet</p></div><div><p>Open pull requests to OpenZeppelin, Alchemy, Meta, The Graph, Ethena, 0x and others.</p><div class="links"><a href="/#open-source">See the list</a></div></div></li>
+</ul>
+</section>
+<section class="band" id="findings">
 <h2>Findings in my own code</h2>
 <ul class="proj">
 <li><div><h3>MiniSettler</h3><p class="soft">Low severity. One path fixed, one documented</p></div><div><p>A generic swap action could leave a token allowance on my settlement contract. My first fix missed a second path, which I found while writing the report. A mainnet-fork test shows what an attacker could take.</p><div class="links"><a href="https://github.com/Sagar133/0x/blob/main/security/01-minisettler-standing-allowance.md">Read the write-up</a><a href="https://github.com/Sagar133/0x/blob/main/security/poc/LeftoverApproval.t.sol">Proof of concept</a></div></div></li>
 <li><div><h3>MulDiv proofs</h3><p class="soft">Test gap, no contract bug. Fixed</p></div><div><p>A Halmos proof still passed after I deleted the overflow check it was meant to cover. The write-up explains why, and how I now test my proofs.</p><div class="links"><a href="https://github.com/Sagar133/0x/blob/main/security/02-halmos-proof-skipped-overflow.md">Read the write-up</a></div></div></li>
 </ul>
 </section>
-<section class="band" id="projects">
+<section class="band mint" id="projects">
 <h2>Security projects</h2>
 <ul class="proj">
 <li><div><h3>threatscope</h3><p class="soft">Solidity analysis, JavaScript</p></div><div><p>Paste a contract, a GitHub link or a verified address and get a threat model, call graph and first findings in your browser. It finds all 18 bug types in its own planted-bug tests. A first check, not an audit.</p><div class="links"><a href="https://sagar133.github.io/threatscope/">Try it</a><a href="https://github.com/Sagar133/threatscope">Code</a></div></div></li>
@@ -126,13 +133,6 @@ nav a[aria-current]{font-weight:700;text-decoration:underline}
 <li><div><h3>MulDiv</h3><p class="soft">Formal verification, Halmos</p></div><div><p>A 512-bit multiply and divide library with explicit rounding, checked by 15 symbolic proofs over all 256-bit inputs.</p><div class="links"><a href="https://github.com/Sagar133/0x#muldiv">Code</a></div></div></li>
 <li><div><h3>Post-quantum accounts</h3><p class="soft">Wallet security, Solidity</p></div><div><p>Smart accounts with no ECDSA owner: one uses ML-DSA-65 on X Layer, another uses hash-based WOTS+ keys on Base. A third project shows the public key that any signed Ethereum transaction reveals. All are study code, unaudited.</p><div class="links"><a href="https://github.com/Sagar133/0x#post-quantum-account-x-layer">X Layer account</a><a href="https://github.com/Sagar133/tollgate">WOTS+ account</a><a href="https://sagar133.github.io/quantum-signing-threat/">Key exposure demo</a></div></div></li>
 <li><div><h3>fillwatch</h3><p class="soft">Failure analysis, TypeScript</p></div><div><p>Explains why a 0x Settler trade failed on-chain. It reads the trace, checks the state before the block and replays the trade to test the cause.</p><div class="links"><a href="https://github.com/Sagar133/fillwatch">Code</a></div></div></li>
-</ul>
-</section>
-<section class="band mint" id="fixes">
-<h2>Fixes in other projects</h2>
-<ul class="proj">
-<li><div><h3>Tether</h3><p class="soft">Merged in the Wallet Development Kit</p></div><div><h4>Gasless EVM wallet (EIP-7702)</h4><p>A user operation could be signed as typed data, skipping the paymaster and fee checks.</p><div class="links"><a href="https://github.com/tetherto/wdk-wallet-evm-7702-gasless/pull/107">Merged PR #107</a></div><h4>TRON wallet</h4><p>A contract call could cost more than the user’s fee cap.</p><div class="links"><a href="https://github.com/tetherto/wdk-wallet-tron/pull/101">Merged PR #101</a></div><p>Tether’s maintainer reported both issues. I contributed the fixes and tests, with AI assistance.</p></div></li>
-<li><div><h3>In review</h3><p class="soft">Not merged yet</p></div><div><p>Open pull requests to OpenZeppelin, Alchemy, Meta, The Graph, Ethena, 0x and others.</p><div class="links"><a href="/#open-source">See the list</a></div></div></li>
 </ul>
 </section>
 <section class="band" id="method">
