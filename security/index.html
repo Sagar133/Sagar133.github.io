@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sagar Behara: security work</title>
+<meta name="description" content="Security findings, fixes and tools by Sagar Behara, smart contract engineer.">
+<link rel="canonical" href="https://sagarbehara.com/security/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sagar Behara: security work">
+<meta property="og:description" content="Security findings, fixes and tools by Sagar Behara, smart contract engineer.">
+<meta property="og:url" content="https://sagarbehara.com/security/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--mint:light-dark(#bfe8d6,#12332c);--bg:light-dark(#fff,#0b1f1b);--ink:light-dark(#10231f,#e6f4ee);
+--soft:light-dark(#41574f,#a9c4b9);--line:light-dark(#10231f33,#e6f4ee33);--red:light-dark(#cf2f1a,#ff7f6b);
+--deep:light-dark(#10231f,#071512);--head:"Familjen Grotesk","Trebuchet MS",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,88px) max(20px,5vw,calc((100% - 1200px)/2))}
+.mint{background:var(--mint)}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.015em;margin-bottom:clamp(24px,3vw,44px)}
+h3{font-size:26px;line-height:1.15}
+p{margin:0;max-width:66ch}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+ul{list-style:none;margin:0;padding:0}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:700}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.soft{color:var(--soft)}
+
+.hero{padding-top:14px;padding-bottom:clamp(28px,4vw,56px)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;margin-bottom:clamp(12px,2vw,28px)}
+nav>a{font:700 21px/44px var(--head);text-decoration:none}
+nav .links{font-weight:500}nav .links a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,4vw,60px);align-items:center}
+.top p{font-size:clamp(17px,1.5vw,20px);margin:22px 0 26px}
+.top svg{display:block;width:100%;max-width:600px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700}
+.btn:hover{background:#cf2f1a;color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+
+.prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(28px,5vw,72px)}
+.prod article{border-top:2px solid var(--ink);padding-top:18px}
+.prod p{margin:10px 0 6px}
+.proj li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px 40px;padding:26px 0;border-top:1px solid var(--line)}
+.proj h3{font-size:clamp(26px,2.6vw,34px)}
+.proj .soft{margin-top:8px;font-size:15px}
+.proj h4{font:700 20px/1.25 var(--head);margin:0 0 6px}.proj .links+h4{margin-top:26px}
+
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.job .soft{font-size:15px;margin-top:4px}
+.job li{padding-left:20px;position:relative;margin-bottom:8px;max-width:70ch}
+.job li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.job h4{font:700 20px/1.25 var(--head);margin:26px 0 0}.job h4+.soft{margin-bottom:12px}
+.span{height:10px;background:var(--line);border-radius:9px;margin:4px 0 2px}
+.span i{display:block;height:100%;border-radius:9px;background:var(--red);margin-left:calc(var(--a)*1%);width:calc(var(--w)*1%)}
+.yrs{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:16px}
+
+.prize{background:light-dark(#ff8168,#e9674d);color:#10231f}
+.podium{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,40px);align-items:center;margin-bottom:clamp(28px,4vw,52px)}
+.podium svg{width:100%;max-width:330px;display:block}
+.podium h2{margin-bottom:22px}
+.best li{padding:14px 0;border-top:2px solid currentColor}
+.mentor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.mentor img{display:block;width:100%;height:auto;border-radius:14px}
+.mentor>div{display:flex;flex-direction:column}
+.mentor h2{margin-bottom:18px}.mentor .best{margin:24px 0}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;flex:1 1 220px;min-height:220px;position:relative}
+.mentor .pair img{height:0;min-height:100%;object-fit:cover;object-position:50% 40%}
+.best b{display:block;font:700 clamp(25px,3vw,36px)/1.15 var(--head)}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.wins li{padding:14px 0;border-top:1px solid #10231f66}
+.wins b{display:block;font:700 20px/1.25 var(--head)}
+dl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);margin:0}
+dt,dd{margin:0;padding:16px 0;border-top:1px solid var(--line)}
+dt{font:700 20px/1.3 var(--head);padding-right:24px}
+.end{background:var(--deep);color:#e6f4ee}
+.end h2{margin-bottom:18px}
+.end .mail{display:inline-block;font:700 clamp(23px,4vw,46px)/1.2 var(--head);margin:22px 0 14px;overflow-wrap:anywhere}
+.end a:hover{color:#ff8f7d}
+@media(max-width:760px){.top,.prod,.proj li,.job,dl,.podium,.wins,.mentor{grid-template-columns:minmax(0,1fr)}.pair{flex:none;height:220px}.podium svg{max-width:230px;margin-inline:auto}
+nav .links{gap:0 13px;font-size:15px}dt{padding-bottom:0}dd{border:0;padding-top:4px}.proj h4:first-child{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:22px}
+.tbl{overflow-x:auto;margin-bottom:22px}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:14px 24px 14px 0;border-top:1px solid var(--line)}
+th{font:700 17px/1.3 var(--head);border-top:0}td:last-child,th:last-child{padding-right:0}
+code{font-size:.9em}.tools li{padding:14px 0;border-top:1px solid var(--line);max-width:70ch}
+.hero p{font-size:clamp(17px,1.5vw,20px);margin-top:20px}
+@media(max-width:760px){table{min-width:0}table,tbody,tr,td{display:block}thead{display:none}tr{padding:14px 0;border-top:1px solid var(--line)}td{border:0;padding:0 0 4px}}
+</style>
+</head>
+<body>
+<header class="band mint hero" id="top">
+<nav aria-label="Main"><a href="/">Sagar Behara</a>
+<div class="links"><a href="/#work">Work</a><a href="/#open-source">Open source</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></div></nav>
+<h1>Sagar Behara: security work</h1>
+<p>Smart contract engineer since 2018. I have no paid independent audits or contest placements yet. This page lists what I have found, fixed and tested, with links to check each item.</p>
+</header>
+<main>
+<section class="band">
+<h2>Findings in my own code</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Finding</th><th scope="col">Severity</th><th scope="col">Status</th></tr></thead><tbody><tr><td><a href="https://github.com/Sagar133/0x/blob/main/security/01-minisettler-standing-allowance.md">MiniSettler: <code>BASIC</code> can leave a standing allowance on the settler</a></td><td>Low</td><td>One path fixed, one documented</td></tr><tr><td><a href="https://github.com/Sagar133/0x/blob/main/security/02-halmos-proof-skipped-overflow.md">MulDiv: a Halmos proof passed with the overflow check deleted</a></td><td>Test gap, no contract bug</td><td>Fixed</td></tr></tbody></table></div>
+<p>MiniSettler is unaudited and runs only on a testnet.</p>
+</section>
+<section class="band mint">
+<h2>Security fixes merged in other projects</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Project</th><th scope="col">Problem</th><th scope="col">Status</th></tr></thead><tbody><tr><td><a href="https://github.com/tetherto/wdk-wallet-evm-7702-gasless/pull/107">Tether WDK, EIP-7702 wallet #107</a></td><td>A user operation could be signed as typed data, skipping the paymaster and fee checks</td><td>Merged</td></tr><tr><td><a href="https://github.com/tetherto/wdk-wallet-tron/pull/101">Tether WDK, TRON wallet #101</a></td><td>A contract call could cost more than the user's fee cap</td><td>Merged</td></tr></tbody></table></div>
+<p>Tether's maintainer reported both issues; I contributed the fixes and tests, with AI assistance. My open pull requests, including OpenZeppelin Relayer, are listed under <a href="https://sagarbehara.com/#open-source">Open source</a>.</p>
+</section>
+<section class="band">
+<h2>Tools</h2>
+<ul class="tools"><li><a href="https://github.com/Sagar133/freecell">freecell</a>: finds under-constrained witness cells in halo2 circuits. It detects the known 2022-2026 Zcash Orchard bug in the affected version and reports nothing in the fixed one. I did not discover that bug.</li><li><a href="https://github.com/Sagar133/threatscope">threatscope</a>: threat model, call graph and first-pass findings for Solidity.</li></ul>
+</section>
+<section class="band mint">
+<h2>How I use AI</h2>
+<p>I use Claude to read code, write fixes and tests, and draft text. I check findings with a runnable test, and check tests by planting bugs.</p>
+</section>
+</main>
+<footer class="band end" id="contact">
+<h2>Let’s talk</h2>
+<p>I’m interested in protocol, payments, real-world-asset and AI work.</p>
+<a class="mail" href="mailto:sagarbehara13@gmail.com">sagarbehara13@gmail.com</a>
+<div class="links"><a href="https://www.linkedin.com/in/sagarbehara/">LinkedIn</a><a href="https://github.com/Sagar133">GitHub</a><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>
