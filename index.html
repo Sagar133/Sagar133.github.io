@@ -95,7 +95,7 @@ nav .links{gap:0 13px;font-size:15px}dt{padding-bottom:0}dd{border:0;padding-top
 <body>
 <header class="band mint hero" id="top">
 <nav aria-label="Main"><a href="#top">Sagar Behara</a>
-<div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a></div></nav>
+<div class="links"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a></div></nav>
 <div class="top">
 <div>
 <h1>I build the contracts and wallets that move digital money</h1>
@@ -136,11 +136,17 @@ nav .links{gap:0 13px;font-size:15px}dt{padding-bottom:0}dd{border:0;padding-top
 </div>
 </section>
 
-<section class="band mint" id="projects">
-<h2>Open-source work</h2>
+<section class="band mint" id="open-source">
+<h2>Open source</h2>
 <ul class="proj">
 <li><div><h3>Tether Wallet Development Kit</h3><p class="soft">Open-source contributor, JavaScript, TRON, EIP-7702</p></div><div><p>Two merged fixes to the wallet modules in Tether’s open-source toolkit. In the TRON wallet, the user’s fee cap now limits the fee that gets signed, where before it was only checked against an estimate. The gasless EVM wallet now refuses to sign a user operation as plain typed data, which would have skipped its fee and paymaster checks.</p><div class="links"><a href="https://github.com/tetherto/wdk-wallet-tron/pull/101">TRON fix</a><a href="https://github.com/tetherto/wdk-wallet-evm-7702-gasless/pull/107">Gasless wallet fix</a><a href="https://github.com/tetherto/wdk">Project</a></div></div></li>
 <li><div><h3>Problems of Life</h3><p class="soft">Open-source contributor, Python</p></div><div><p>A platform where people post scientific problems as claims a proof checker can verify. I have eight merged pull requests, mostly on the checker that reviews new problems. One makes it refuse goals that have a counterexample, and it caught 12 false goals among the 73 I tested.</p><div class="links"><a href="https://github.com/tinyhumansai/problems-of-life/pulls?q=is%3Apr+author%3ASagar133+is%3Amerged">My merged pull requests</a><a href="https://github.com/tinyhumansai/problems-of-life">Project</a></div></div></li>
+</ul>
+</section>
+
+<section class="band" id="projects">
+<h2>Featured projects</h2>
+<ul class="proj">
 <li><div><h3>tollgate</h3><p class="soft">Solidity, TypeScript, ERC-4337, x402, Claude API</p></div><div><p>Lets AI agents pay for APIs per request in stablecoins on Base. Payments run through hash-chain channels, the smart account uses post-quantum keys, and the agent has a spending limit it can’t override. The demo forks Base inside your browser.</p><div class="links"><a href="https://sagar133.github.io/tollgate/">Live demo</a><a href="https://github.com/Sagar133/tollgate">Code</a></div></div></li>
 <li><div><h3>private-policy-keystore</h3><p class="soft">Solidity, TypeScript, Rust, leanVM, Foundry</p></div><div><p>A runnable model of a draft Ethereum standard by Vitalik Buterin and Nicolas Consigny, where many accounts share one set of signing rules without looking linked. I wrote its core program three times, in Solidity, TypeScript and leanVM, with shared test cases that other implementations can run. Independent and unaudited, and not private yet.</p><div class="links"><a href="https://github.com/Sagar133/private-policy-keystore">Code</a><a href="https://github.com/ethereum/ERCs/pull/2413">Draft standard</a></div></div></li>
 <li><div><h3>threatscope</h3><p class="soft">JavaScript, Web Workers, Solidity parser</p></div><div><p>Paste Solidity, a GitHub URL or a verified contract address and get a threat model, a clickable call graph, findings and a risk score. A fast first check before a professional audit.</p><div class="links"><a href="https://sagar133.github.io/threatscope/">Try it</a><a href="https://github.com/Sagar133/threatscope">Code</a></div></div></li>
@@ -151,7 +157,7 @@ nav .links{gap:0 13px;font-size:15px}dt{padding-bottom:0}dd{border:0;padding-top
 </ul>
 </section>
 
-<section class="band" id="experience">
+<section class="band mint" id="experience">
 <h2>Experience</h2>
 <div id="jobs">
 <article class="job"><div><h3>Chiliz</h3><p>Blockchain Developer</p><p class="soft">January 2023 to December 2026, remote</p></div><div><div class="span" style="--a:53.9;--w:46.1"><i></i></div><div class="yrs"><span>2018</span><span>Today</span></div><ul><li>Delivered Fan Token Offerings that generated millions of dollars in revenue, with external auditors and business partners.</li><li>Led system design for my products, and planned sprints and releases.</li><li>Introduced AI tooling for test generation and built the CI/CD pipelines used across the monorepo.</li><li>Mentored hackathon teams building on Chiliz Chain.</li></ul>
