@@ -114,7 +114,8 @@ nav a[aria-current]{font-weight:700;text-decoration:underline}
 <h2>Fixes in other projects</h2>
 <ul class="proj">
 <li><div><h3>Tether</h3><p class="soft">Merged in the Wallet Development Kit</p></div><div><h4>Gasless EVM wallet (EIP-7702)</h4><p>A user operation could be signed as typed data, skipping the paymaster and fee checks.</p><div class="links"><a href="https://github.com/tetherto/wdk-wallet-evm-7702-gasless/pull/107">Merged PR #107</a></div><h4>TRON wallet</h4><p>A contract call could cost more than the user’s fee cap.</p><div class="links"><a href="https://github.com/tetherto/wdk-wallet-tron/pull/101">Merged PR #101</a></div><p>Tether’s maintainer reported both issues. I contributed the fixes and tests, with AI assistance.</p></div></li>
-<li><div><h3>In review</h3><p class="soft">Not merged yet</p></div><div><p>Open pull requests to OpenZeppelin, Alchemy, Meta, The Graph, Ethena, 0x and others.</p><div class="links"><a href="/#open-source">See the list</a></div></div></li>
+<li><div><h3>OpenZeppelin</h3><p class="soft">Merged in the Relayer</p></div><div><p>Replacing a pending transaction with a faster one could push its gas price above the operator’s cap.</p><div class="links"><a href="https://github.com/OpenZeppelin/openzeppelin-relayer/pull/1047">Merged PR #1047</a></div><p>An OpenZeppelin maintainer reported the issue. I contributed the fix and a test.</p></div></li>
+<li><div><h3>In review</h3><p class="soft">Not merged yet</p></div><div><p>Open pull requests to Alchemy, Meta, The Graph, Ethena, 0x and others.</p><div class="links"><a href="/#open-source">See the list</a></div></div></li>
 </ul>
 </section>
 <section class="band" id="findings">
